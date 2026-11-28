@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Multi-Colored VR Cube</title>
+    <!-- Include A-Frame library -->
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene vr-mode-ui="enabled: true">
+      
+      <!-- Create 6 individual colored materials for the cube faces -->
+      <a-assets>
+        <canvas id="front" width="128" height="128"></canvas>
+        <canvas id="back" width="128" height="128"></canvas>
+        <canvas id="top" width="128" height="128"></canvas>
+        <canvas id="bottom" width="128" height="128"></canvas>
+        <canvas id="right" width="128" height="128"></canvas>
+        <canvas id="left" width="128" height="128"></canvas>
+      </a-assets>
+
+      <!-- The 3D Cube positioned in the center (1.5 units in front of camera) -->
+      <a-box position="0 1.5 -3" rotation="20 45 0" scale="1.5 1.5 1.5"
+             multimaterial="materials: red, blue, green, yellow, purple, orange">
+      </a-box>
+
+      <!-- Sky/Environment Background -->
+      <a-sky color="#1A1A2E"></a-sky>
+
+      <!-- Camera with Gyroscope motion tracking enabled -->
+      <a-entity camera look-controls position="0 1.6 0"></a-entity>
+
+    </a-scene>
+
+    <script>
+      // Component to assign different colors to each face of the box
+      AFRAME.registerComponent('multimaterial', {
+        init: function () {
+          const colors = [
+            0xff0000, // Front: Red
+            0x0000ff, // Back: Blue
+            0x00ff00, // Top: Green
+            0xffff00, // Bottom: Yellow
+            0x800080, // Right: Purple
+            0xffa500  // Left: Orange
+          ];
+          const mesh = this.el.getObject3D('mesh');
+          if (mesh) {
+            mesh.material = colors.map(c => new THREE.MeshBasicMaterial({ color: c }));
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
