@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    <title>Multi-Colored VR Room with Window &amp; Gamepad</title>
+    <title>Textured VR Room with Window & Gamepad</title>
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <style>
       html, body {
@@ -56,7 +56,7 @@
     </style>
   </head>
   <body>
-    <!-- Virtual Gamepad (Up = Forward, Down = Backward, Left = Left, Right = Right) -->
+    <!-- Virtual Gamepad -->
     <div id="dpad" aria-label="Virtual Gamepad">
       <button id="btn-up" class="pad-btn" type="button">UP</button>
       <button id="btn-left" class="pad-btn" type="button">LEFT</button>
@@ -65,59 +65,66 @@
     </div>
 
     <a-scene vr-mode-ui="enabled: true" gamepad-mover="rigId: #rig; speed: 4.5;">
-      <!-- Outdoor Sky Visible Through the Window -->
+      
+      <!-- Preload Textures -->
+      <a-assets>
+        <img id="floor-tex" src="https://cdn.aframe.io/a-painter/images/floor.jpg" crossorigin="anonymous">
+        <img id="wall-tex" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/cubes.jpg" crossorigin="anonymous">
+      </a-assets>
+
+      <!-- Outdoor Sky Visible Through Window -->
       <a-sky color="#87CEEB"></a-sky>
-      <a-entity light="type: ambient; intensity: 0.9"></a-entity>
+      <a-entity light="type: ambient; intensity: 0.8"></a-entity>
       <a-entity light="type: directional; intensity: 0.6" position="2 6 4"></a-entity>
 
-      <!-- Room: 8m wide (X: -4 to 4), 4m high (Y: 0 to 4), 8m deep (Z: -4 to 4) -->
+      <!-- Room: 8m wide, 4m high, 8m deep -->
       <a-entity id="room">
-        <!-- Floor: Warm Amber -->
-        <a-plane position="0 0 0" rotation="-90 0 0" width="8" height="8" color="#D97706"></a-plane>
+        <!-- Floor: Wood/Tile texture with 4x4 tiling and warm tint -->
+        <a-plane position="0 0 0" rotation="-90 0 0" width="8" height="8" 
+                 material="src: #floor-tex; repeat: 4 4; color: #D97706"></a-plane>
 
-        <!-- Ceiling: Soft Lavender -->
-        <a-plane position="0 4 0" rotation="90 0 0" width="8" height="8" color="#A78BFA"></a-plane>
+        <!-- Ceiling: Textured pattern with purple tint -->
+        <a-plane position="0 4 0" rotation="90 0 0" width="8" height="8" 
+                 material="src: #wall-tex; repeat: 4 4; color: #A78BFA"></a-plane>
 
-        <!-- Back Wall (behind start position): Coral Red -->
-        <a-plane position="0 2 4" rotation="0 180 0" width="8" height="4" color="#EF4444"></a-plane>
+        <!-- Back Wall: Red tint with texture -->
+        <a-plane position="0 2 4" rotation="0 180 0" width="8" height="4" 
+                 material="src: #wall-tex; repeat: 4 2; color: #EF4444"></a-plane>
 
-        <!-- Left Wall: Emerald Green -->
-        <a-plane position="-4 2 0" rotation="0 90 0" width="8" height="4" color="#10B981"></a-plane>
+        <!-- Left Wall: Green tint with texture -->
+        <a-plane position="-4 2 0" rotation="0 90 0" width="8" height="4" 
+                 material="src: #wall-tex; repeat: 4 2; color: #10B981"></a-plane>
 
-        <!-- Right Wall: Royal Blue -->
-        <a-plane position="4 2 0" rotation="0 -90 0" width="8" height="4" color="#3B82F6"></a-plane>
+        <!-- Right Wall: Blue tint with texture -->
+        <a-plane position="4 2 0" rotation="0 -90 0" width="8" height="4" 
+                 material="src: #wall-tex; repeat: 4 2; color: #3B82F6"></a-plane>
 
-        <!-- Front Wall (Z = -4): Teal, built around a 2.4m x 1.6m window (Y: 1.2 to 2.8, X: -1.2 to 1.2) -->
-        <!-- Lower wall below window (height 1.2m, center Y = 0.6) -->
-        <a-plane position="0 0.6 -4" rotation="0 0 0" width="8" height="1.2" color="#14B8A6"></a-plane>
-        <!-- Upper wall above window (height 1.2m, center Y = 3.4) -->
-        <a-plane position="0 3.4 -4" rotation="0 0 0" width="8" height="1.2" color="#14B8A6"></a-plane>
-        <!-- Left wall beside window (width 2.8m, center X = -2.6, height 1.6m, center Y = 2.0) -->
-        <a-plane position="-2.6 2 -4" rotation="0 0 0" width="2.8" height="1.6" color="#14B8A6"></a-plane>
-        <!-- Right wall beside window (width 2.8m, center X = 2.6, height 1.6m, center Y = 2.0) -->
-        <a-plane position="2.6 2 -4" rotation="0 0 0" width="2.8" height="1.6" color="#14B8A6"></a-plane>
+        <!-- Front Wall with Window Cutout: Teal tint with texture -->
+        <a-plane position="0 0.6 -4" rotation="0 0 0" width="8" height="1.2" 
+                 material="src: #wall-tex; repeat: 4 0.6; color: #14B8A6"></a-plane>
+        <a-plane position="0 3.4 -4" rotation="0 0 0" width="8" height="1.2" 
+                 material="src: #wall-tex; repeat: 4 0.6; color: #14B8A6"></a-plane>
+        <a-plane position="-2.6 2 -4" rotation="0 0 0" width="2.8" height="1.6" 
+                 material="src: #wall-tex; repeat: 1.4 0.8; color: #14B8A6"></a-plane>
+        <a-plane position="2.6 2 -4" rotation="0 0 0" width="2.8" height="1.6" 
+                 material="src: #wall-tex; repeat: 1.4 0.8; color: #14B8A6"></a-plane>
 
         <!-- Window Frame -->
-        <a-box position="0 2.83 -3.98" width="2.52" height="0.08" depth="0.08" color="#F8FAFC"></a-box>
-        <a-box position="0 1.17 -3.98" width="2.52" height="0.08" depth="0.08" color="#F8FAFC"></a-box>
-        <a-box position="-1.22 2 -3.98" width="0.08" height="1.6" depth="0.08" color="#F8FAFC"></a-box>
-        <a-box position="1.22 2 -3.98" width="0.08" height="1.6" depth="0.08" color="#F8FAFC"></a-box>
-        <a-box position="0 2 -3.98" width="0.05" height="1.58" depth="0.04" color="#F8FAFC"></a-box>
+        <a-box position="0 2.83 -3.98" width="2.52" height="0.08" depth="0.08" color="#FFFFFF"></a-box>
+        <a-box position="0 1.17 -3.98" width="2.52" height="0.08" depth="0.08" color="#FFFFFF"></a-box>
+        <a-box position="-1.22 2 -3.98" width="0.08" height="1.6" depth="0.08" color="#FFFFFF"></a-box>
+        <a-box position="1.22 2 -3.98" width="0.08" height="1.6" depth="0.08" color="#FFFFFF"></a-box>
+        <a-box position="0 2 -3.98" width="0.05" height="1.58" depth="0.04" color="#FFFFFF"></a-box>
       </a-entity>
 
-      <!-- Camera Rig for Gamepad Movement + Gyroscope Camera -->
+      <!-- Camera Rig with Gamepad Movement + Gyroscope -->
       <a-entity id="rig" position="0 0 1.5">
         <a-camera look-controls="enabled: true" wasd-controls="enabled: false" position="0 1.6 0"></a-camera>
       </a-entity>
     </a-scene>
 
     <script>
-      const moveState = {
-        forward: false,
-        backward: false,
-        left: false,
-        right: false
-      };
+      const moveState = { forward: false, backward: false, left: false, right: false };
 
       function bindPadButton(id, dir) {
         const el = document.getElementById(id);
@@ -153,34 +160,26 @@
           speed: { type: 'number', default: 4.5 },
           roomLimit: { type: 'number', default: 3.4 }
         },
-
         init: function () {
           this.rigEl = document.querySelector(this.data.rigId);
           this.forwardVec = new THREE.Vector3();
           this.rightVec = new THREE.Vector3();
           this.moveVec = new THREE.Vector3();
         },
-
         tick: function (time, timeDelta) {
           if (!this.rigEl) return;
-
           const inputForward = (moveState.forward ? 1 : 0) - (moveState.backward ? 1 : 0);
           const inputRight = (moveState.right ? 1 : 0) - (moveState.left ? 1 : 0);
-
           if (inputForward === 0 && inputRight === 0) return;
 
           const dt = Math.min(timeDelta / 1000, 0.05);
           const camObj = this.el.camera;
           if (!camObj) return;
 
-          // Horizontal forward direction from current camera/gyroscope view
           camObj.getWorldDirection(this.forwardVec);
           this.forwardVec.y = 0;
-          if (this.forwardVec.lengthSq() > 0.0001) {
-            this.forwardVec.normalize();
-          }
+          if (this.forwardVec.lengthSq() > 0.0001) this.forwardVec.normalize();
 
-          // Horizontal right vector
           this.rightVec.crossVectors(this.forwardVec, this.rigEl.object3D.up).normalize();
 
           this.moveVec
