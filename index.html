@@ -1,200 +1,33 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-    <title>Textured VR Room with Window & Gamepad</title>
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-    <style>
-      html, body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        touch-action: none;
-        user-select: none;
-        -webkit-user-select: none;
-      }
+<head>
+  <script src="https://aframe.io/releases/0.9.2/aframe.min.js"></script>
+</head>
+<body>
+  <a-scene>
+    <a-assets>
+      <a-asset-item id="powerscroft" src="powerscroft1.glb"></a-asset-item>
+    </a-assets>
 
-      #dpad {
-        position: fixed;
-        left: 24px;
-        bottom: 24px;
-        z-index: 9999;
-        display: grid;
-        grid-template-columns: 64px 64px 64px;
-        grid-template-rows: 64px 64px 64px;
-        gap: 8px;
-      }
+    <!-- Your model -->
+    <a-entity gltf-model="#powerscroft"
+              position="0 0 -5"
+              scale="1 1 1"></a-entity>
 
-      .pad-btn {
-        background: rgba(20, 20, 30, 0.68);
-        color: #ffffff;
-        border: 2px solid rgba(255, 255, 255, 0.35);
-        border-radius: 14px;
-        font-family: sans-serif;
-        font-size: 13px;
-        font-weight: bold;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        touch-action: none;
-      }
+    <!-- Lighting (skip if the model has baked lighting) -->
+    <a-light type="ambient" intensity="0.8"></a-light>
+    <a-light type="directional" position="1 3 2" intensity="0.6"></a-light>
 
-      .pad-btn:active,
-      .pad-btn.active {
-        background: rgba(255, 255, 255, 0.35);
-        transform: scale(0.96);
-      }
+    <a-sky color="#87ceeb"></a-sky>
 
-      #btn-up    { grid-column: 2; grid-row: 1; }
-      #btn-left  { grid-column: 1; grid-row: 2; }
-      #btn-right { grid-column: 3; grid-row: 2; }
-      #btn-down  { grid-column: 2; grid-row: 3; }
-    </style>
-  </head>
-  <body>
-    <!-- Virtual Gamepad -->
-    <div id="dpad" aria-label="Virtual Gamepad">
-      <button id="btn-up" class="pad-btn" type="button">UP</button>
-      <button id="btn-left" class="pad-btn" type="button">LEFT</button>
-      <button id="btn-right" class="pad-btn" type="button">RIGHT</button>
-      <button id="btn-down" class="pad-btn" type="button">DOWN</button>
-    </div>
-
-    <a-scene vr-mode-ui="enabled: true" gamepad-mover="rigId: #rig; speed: 4.5;">
-      
-      <!-- Preload Textures -->
-      <a-assets>
-        <img id="floor-tex" src="https://cdn.aframe.io/a-painter/images/floor.jpg" crossorigin="anonymous">
-        <img id="wall-tex" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/cubes.jpg" crossorigin="anonymous">
-      </a-assets>
-
-      <!-- Outdoor Sky Visible Through Window -->
-      <a-sky color="#87CEEB"></a-sky>
-      <a-entity light="type: ambient; intensity: 0.8"></a-entity>
-      <a-entity light="type: directional; intensity: 0.6" position="2 6 4"></a-entity>
-
-      <!-- Room: 8m wide, 4m high, 8m deep -->
-      <a-entity id="room">
-        <!-- Floor: Wood/Tile texture with 4x4 tiling and warm tint -->
-        <a-plane position="0 0 0" rotation="-90 0 0" width="8" height="8" 
-                 material="src: #floor-tex; repeat: 4 4; color: #D97706"></a-plane>
-
-        <!-- Ceiling: Textured pattern with purple tint -->
-        <a-plane position="0 4 0" rotation="90 0 0" width="8" height="8" 
-                 material="src: #wall-tex; repeat: 4 4; color: #A78BFA"></a-plane>
-
-        <!-- Back Wall: Red tint with texture -->
-        <a-plane position="0 2 4" rotation="0 180 0" width="8" height="4" 
-                 material="src: #wall-tex; repeat: 4 2; color: #EF4444"></a-plane>
-
-        <!-- Left Wall: Green tint with texture -->
-        <a-plane position="-4 2 0" rotation="0 90 0" width="8" height="4" 
-                 material="src: #wall-tex; repeat: 4 2; color: #10B981"></a-plane>
-
-        <!-- Right Wall: Blue tint with texture -->
-        <a-plane position="4 2 0" rotation="0 -90 0" width="8" height="4" 
-                 material="src: #wall-tex; repeat: 4 2; color: #3B82F6"></a-plane>
-
-        <!-- Front Wall with Window Cutout: Teal tint with texture -->
-        <a-plane position="0 0.6 -4" rotation="0 0 0" width="8" height="1.2" 
-                 material="src: #wall-tex; repeat: 4 0.6; color: #14B8A6"></a-plane>
-        <a-plane position="0 3.4 -4" rotation="0 0 0" width="8" height="1.2" 
-                 material="src: #wall-tex; repeat: 4 0.6; color: #14B8A6"></a-plane>
-        <a-plane position="-2.6 2 -4" rotation="0 0 0" width="2.8" height="1.6" 
-                 material="src: #wall-tex; repeat: 1.4 0.8; color: #14B8A6"></a-plane>
-        <a-plane position="2.6 2 -4" rotation="0 0 0" width="2.8" height="1.6" 
-                 material="src: #wall-tex; repeat: 1.4 0.8; color: #14B8A6"></a-plane>
-
-        <!-- Window Frame -->
-        <a-box position="0 2.83 -3.98" width="2.52" height="0.08" depth="0.08" color="#FFFFFF"></a-box>
-        <a-box position="0 1.17 -3.98" width="2.52" height="0.08" depth="0.08" color="#FFFFFF"></a-box>
-        <a-box position="-1.22 2 -3.98" width="0.08" height="1.6" depth="0.08" color="#FFFFFF"></a-box>
-        <a-box position="1.22 2 -3.98" width="0.08" height="1.6" depth="0.08" color="#FFFFFF"></a-box>
-        <a-box position="0 2 -3.98" width="0.05" height="1.58" depth="0.04" color="#FFFFFF"></a-box>
-      </a-entity>
-
-      <!-- Camera Rig with Gamepad Movement + Gyroscope -->
-      <a-entity id="rig" position="0 0 1.5">
-        <a-camera look-controls="enabled: true" wasd-controls="enabled: false" position="0 1.6 0"></a-camera>
-      </a-entity>
-    </a-scene>
-
-    <script>
-      const moveState = { forward: false, backward: false, left: false, right: false };
-
-      function bindPadButton(id, dir) {
-        const el = document.getElementById(id);
-        const setActive = (active) => {
-          moveState[dir] = active;
-          el.classList.toggle('active', active);
-        };
-
-        el.addEventListener('pointerdown', (e) => {
-          e.preventDefault();
-          el.setPointerCapture(e.pointerId);
-          setActive(true);
-        });
-
-        const release = (e) => {
-          e.preventDefault();
-          setActive(false);
-        };
-
-        el.addEventListener('pointerup', release);
-        el.addEventListener('pointercancel', release);
-        el.addEventListener('lostpointercapture', () => setActive(false));
-      }
-
-      bindPadButton('btn-up', 'forward');
-      bindPadButton('btn-down', 'backward');
-      bindPadButton('btn-left', 'left');
-      bindPadButton('btn-right', 'right');
-
-      AFRAME.registerComponent('gamepad-mover', {
-        schema: {
-          rigId: { type: 'string', default: '#rig' },
-          speed: { type: 'number', default: 4.5 },
-          roomLimit: { type: 'number', default: 3.4 }
-        },
-        init: function () {
-          this.rigEl = document.querySelector(this.data.rigId);
-          this.forwardVec = new THREE.Vector3();
-          this.rightVec = new THREE.Vector3();
-          this.moveVec = new THREE.Vector3();
-        },
-        tick: function (time, timeDelta) {
-          if (!this.rigEl) return;
-          const inputForward = (moveState.forward ? 1 : 0) - (moveState.backward ? 1 : 0);
-          const inputRight = (moveState.right ? 1 : 0) - (moveState.left ? 1 : 0);
-          if (inputForward === 0 && inputRight === 0) return;
-
-          const dt = Math.min(timeDelta / 1000, 0.05);
-          const camObj = this.el.camera;
-          if (!camObj) return;
-
-          camObj.getWorldDirection(this.forwardVec);
-          this.forwardVec.y = 0;
-          if (this.forwardVec.lengthSq() > 0.0001) this.forwardVec.normalize();
-
-          this.rightVec.crossVectors(this.forwardVec, this.rigEl.object3D.up).normalize();
-
-          this.moveVec
-            .set(0, 0, 0)
-            .addScaledVector(this.forwardVec, inputForward)
-            .addScaledVector(this.rightVec, inputRight);
-
-          if (this.moveVec.lengthSq() > 0.0001) {
-            this.moveVec.normalize().multiplyScalar(this.data.speed * dt);
-            const pos = this.rigEl.object3D.position;
-            pos.x = THREE.MathUtils.clamp(pos.x + this.moveVec.x, -this.data.roomLimit, this.data.roomLimit);
-            pos.z = THREE.MathUtils.clamp(pos.z + this.moveVec.z, -this.data.roomLimit, this.data.roomLimit);
-          }
-        }
-      });
-    </script>
-  </body>
+    <!-- Camera rig with gaze cursor -->
+    <a-entity id="rig" position="0 0 0">
+      <a-camera>
+        <a-cursor fuse="false"></a-cursor>
+      </a-camera>
+      <!-- Gear VR controller -->
+      <a-entity gearvr-controls></a-entity>
+    </a-entity>
+  </a-scene>
+</body>
 </html>
